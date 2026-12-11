@@ -1,4 +1,4 @@
-import obj2gltf from 'obj2gltf';
+import { convertObjToGlb } from '../obj2gltf-rs';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import {
@@ -26,13 +26,13 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 export async function* convertToGLB(path: string): AsyncGenerator<number, void, unknown> {
   console.log(`Converting ${path}`);
 
-  console.time('obj2gltf');
-  const glbBuffer = await obj2gltf(path, { binary: true });
-  console.timeEnd('obj2gltf');
+  console.time('obj2gltf-rs');
+  const glbBuffer = await convertObjToGlb(path);
+  console.timeEnd('obj2gltf-rs');
   yield 1 / 15;
 
   console.time('gltf-transform readBinary');
-  const document = await io.readBinary(new Uint8Array(glbBuffer));
+  const document = await io.readBinary(glbBuffer);
   console.timeEnd('gltf-transform readBinary');
   yield 2 / 15;
 

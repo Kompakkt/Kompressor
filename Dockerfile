@@ -22,7 +22,7 @@ FROM docker.io/oven/bun:debian
 RUN apt-get update && apt-get -y install \
     libjpeg62 libpng16-16 libtiff6 libz1 \
     libproj25 liblzma5 libjbig0 libzstd1 \
-    libgeotiff5 libwebp7 libsqlite3-0 ffmpeg && \
+    libgeotiff5 libwebp7 libsqlite3-0 ffmpeg curl ca-certificates && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
@@ -37,6 +37,16 @@ COPY package.json /app/package.json
 RUN bun install --production && bun pm cache rm
 
 COPY . /app
+
+ARG O2G_VERSION=v0.1.1
+ARG O2G_SHA256=0a1256d06a5a07f6ef42936745e53d5feaa986e3f1a0935c77dabade0e6551c8
+
+RUN mkdir -p /app/wasm \
+ && curl -fsSL -o /app/wasm/obj2gltf_rs.wasm \
+      "https://github.com/Kompakkt/obj2gltf-rs/releases/download/${O2G_VERSION}/obj2gltf_rs.wasm" \
+ && echo "${O2G_SHA256}  /app/wasm/obj2gltf_rs.wasm" | sha256sum -c -
+
+ENV OBJ2GLTF_WASM_PATH=/app/wasm/obj2gltf_rs.wasm
 
 EXPOSE 7999
 ENTRYPOINT []

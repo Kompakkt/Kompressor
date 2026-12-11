@@ -34,11 +34,7 @@
     "copc-validator": "^0.4.5",
     "draco3dgltf": "^1.5.7",
     "elysia": "^1.4.30",
-    "obj2gltf": "3.1.6",
     "sharp": "^0.35.4",
     "web-ifc": "^0.0.77"
-  },
-  "overrides": {
-    "cesium": "1.86.1"
   }
 }

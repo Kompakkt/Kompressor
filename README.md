@@ -2,7 +2,7 @@
 
 ElysiaJS based server for pre-processing:
 
-- OBJ files to GLB files using [obj2gltf](https://github.com/CesiumGS/obj2gltf) & [gltf-transform](https://github.com/donmccurdy/glTF-Transform)
+- OBJ files to GLB files using [obj2gltf-rs](https://github.com/Kompakkt/obj2gltf-rs) (WASM) & [gltf-transform](https://github.com/donmccurdy/glTF-Transform)
 - LAS/LAZ files using [LAStools](https://github.com/LAStools/LAStools)
 - PLY/SPLAT/SPX files to SPZ files using [gsbox](https://github.com/gotoeasy/gsbox)
 - IFC files to [Fragments](https://docs.thatopen.com/fragments/getting-started) files using [@thatopen/fragments](https://github.com/ThatOpen/engine_fragment)
