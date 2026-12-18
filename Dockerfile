@@ -38,8 +38,8 @@ RUN bun install --production && bun pm cache rm
 
 COPY . /app
 
-ARG O2G_VERSION=v0.1.1
-ARG O2G_SHA256=0a1256d06a5a07f6ef42936745e53d5feaa986e3f1a0935c77dabade0e6551c8
+ARG O2G_VERSION=v0.2.0
+ARG O2G_SHA256=56a2dcdc7c6a306c1e00d04ac662b5a6a7b135af0322476faf9c4f81de4b58a1
 
 RUN mkdir -p /app/wasm \
  && curl -fsSL -o /app/wasm/obj2gltf_rs.wasm \
